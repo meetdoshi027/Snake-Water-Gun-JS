@@ -1,0 +1,67 @@
+let num=prompt("Enter How Many Games Do You Want To Play:");
+num=Number.parseInt(num);
+let p1=prompt("Enter The Name of Player 1:");
+let p2=prompt("Enter The Name of Player 2:");
+let count=0;
+let count1=0;
+let n1;
+let n2;
+for(let i=1;i<=num;i++)
+{
+    n1=prompt("Enter Your Choice Player 1:");
+    n2=prompt("Enter Your Choice Player 2:");
+    if(n1!="snake" && n2!="snake" || n1!="water" && n2!="water" || n1!="gun" && n2!="gun")
+    {
+        console.log("\n\t\t\tPlease Enter from snake,water or gun");
+        break;
+    }
+    
+    else if(n1=="snake" && n2=="snake" || n1=="water" && n2=="water" || n1=="gun" && n2=="gun")
+    {
+        console.log("Draw");
+    }
+    else if(n1=="snake" && n2=="water")
+    {
+      console.log(p1 + " is winner");
+      count++;
+      console.log("Score Of " + p1 + " is " + count);
+    }
+    else if(n1=="water" && n2=="gun")
+    {
+         console.log(p1 + " is winner");
+      count++;
+      console.log("Score Of " + p1 + " is " + count);
+    }
+    else if(n1=="gun" && n2=="snake")
+    {
+         console.log(p1 + " is winner");
+      count++;
+      console.log("Score Of " + p1 + " is " + count);
+    }
+    else
+    {
+      console.log(p2 + " is winner");
+      count1++;
+      console.log("Score Of " + p2 + " is " + count1);
+    }
+}
+
+if(n1!="snake" && n2!="snake" || n1!="water" && n2!="water" || n1!="gun" && n2!="gun")
+    {
+        console.log("\n\t\t\tThe Game Ends without Playing");
+        
+    }
+else if(count==count1)
+{
+    console.log("\n\t\t\tThe game is draw with point " + count + " each");
+}
+else if(count>count1)
+{
+    console.log("\n\t\t\tCongatulations!!!");
+    console.log("The Winner is " + p1 + " with " + count + " points");
+}
+else
+{
+     console.log("\n\t\t\tCongatulations!!!");
+    console.log("The Winner is " + p2 + " with " + count + " points");
+}
